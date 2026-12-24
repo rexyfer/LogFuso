@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LogFuso">
-<meta name="versi" content="3f78ff66db93">
+<meta name="versi" content="612e7d16153b">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
@@ -224,7 +224,7 @@ $('kNama').oninput=$('kJml').oninput=$('kSat').onchange=oto;$('kTon').oninput=()
 function bukaK(id,v,awal){const l=D.masuk.find(x=>x.id===id),k=v||(l?{...l,jumlah:edit(l.jumlah),ton:edit(l.ton)}:{tglKirim:hari(),fuso:tab==='rumah'&&pem?D.masuk.find(x=>pk(x.fuso)===pem)?.fuso:akhir(()=>true)?.fuso,...awal});akt={f:'K',id};$('kJ').textContent=id?'Ubah catatan':'Tambah barang';
  for(const f in M){const e=$(M[f]);if(e.type==='checkbox')e.checked=!!k[f];else e.value=k[f]||(f==='satuan'?'zak':'')}$('kLunasW').hidden=!k.lunas;segarT();tT=!!v&&!!k.ton;tP=!!k.pengirim;yakin='';daftarP();$('kHint').hidden=true;$('kErr').textContent='';$('kHapus').hidden=!id;$('kLagi').textContent=id?'Simpan, lalu tambah barang ke kiriman ini':'Simpan, lalu tambah lagi';$('kHapus').textContent='Hapus';if(!$('dK').open)$('dK').showModal();if(!id&&!v)$('kJml').focus()}
 // tombol di bawah tanggal: mengosongkan, atau mengisi hari ini kalau sudah kosong
-const segarT=()=>{for(const b of document.querySelectorAll('[data-kt]'))b.textContent=$(b.dataset.kt).value?'Kosongkan tanggal':'Kosong. Isi hari ini'};
+const segarT=()=>{for(const b of document.querySelectorAll('[data-kt]'))b.textContent=$(b.dataset.kt).value?'Kosongkan tanggal':'Tanggal hari ini'};
 for(const b of document.querySelectorAll('[data-kt]')){const i=$(b.dataset.kt);b.onclick=()=>{i.value=i.value?'':hari();segarT()};i.oninput=i.onchange=segarT}
 $('kLns').onchange=()=>{const c=$('kLns').checked;$('kLunasW').hidden=!c;$('kLunas').value=c?$('kLunas').value||hari():'';segarT()};
 async function simpanK(lagi){const v=isiK(),er=$('kErr'),id=akt.id,salah=(i,t)=>{er.textContent=t;$(i).focus()},baku=(f,t)=>id?t:D.masuk.find(k=>(f==='barang'?inti:kunci)(k[f])===(f==='barang'?inti:kunci)(t))?.[f]||t;er.textContent='';
