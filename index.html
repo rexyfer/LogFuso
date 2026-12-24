@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LogFuso">
+<meta name="versi" content="3f78ff66db93">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
@@ -79,7 +80,8 @@ dialog form,.box{padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px))}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}label small{font-weight:400;font-size:14px;color:var(--soft)}
 label input,label select{display:block;width:100%;height:50px;margin-top:6px;border:1px solid var(--tepi);border-radius:10px;background:var(--field);padding:0 14px;font-size:16px;font-weight:500;appearance:none;-webkit-appearance:none;text-align:left}
 label select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
-input::-webkit-date-and-time-value{text-align:left}
+input[type=date]{line-height:48px}input::-webkit-date-and-time-value{text-align:left;line-height:48px;margin:0}
+.tgw{margin-bottom:14px}.tgw label{margin-bottom:8px}.kt{width:100%;font-size:14px;padding-inline:6px;color:var(--act)}
 label.ck{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:8px;padding:0 14px;border:1px solid var(--tepi);border-radius:10px;font-size:16px;font-weight:500}label.ck input{width:24px;height:24px;margin:0;padding:0;appearance:auto;-webkit-appearance:auto;accent-color:var(--act);flex:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.hint{font-size:14px;color:var(--soft);margin:-4px 0 14px}
 .kaki{position:sticky;bottom:0;background:var(--bg);margin:0 -20px;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#dK form,#dG form{padding-bottom:0}
@@ -103,10 +105,10 @@ label.ck{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:
 <div class="two"><label>Ton<input id="kTon" inputmode="decimal" autocomplete="off" placeholder="30"></label><label>Pengirim<input id="kKirimDr" list="kirimdr" autocomplete="off" placeholder="Nama pengirim"></label></div>
 <p class="hint" id="kHint" hidden></p>
 <div id="kDaftar" role="group" aria-label="Pilih pengirim"></div>
-<div class="two"><label>Tanggal dikirim<input type="date" id="kKirim"></label><label>Pemilik fuso<input id="kKode" list="pemilik" autocomplete="off" placeholder="Arman"></label></div>
+<div class="two"><div class="tgw"><label>Tanggal dikirim<input type="date" id="kKirim"></label><button type="button" class="kt" data-kt="kKirim">Kosongkan tanggal</button></div><label>Pemilik fuso<input id="kKode" list="pemilik" autocomplete="off" placeholder="Arman"></label></div>
 <p class="hint">Tanggal dan pemilik fuso boleh dikosongkan kalau belum tahu.</p>
 <label class="ck"><input type="checkbox" id="kMasuk">Barang sudah masuk</label><label class="ck"><input type="checkbox" id="kLns">Fuso sudah lunas</label>
-<label id="kLunasW" hidden>Tanggal lunas<input type="date" id="kLunas"></label>
+<div class="tgw" id="kLunasW" hidden><label>Tanggal lunas<input type="date" id="kLunas"></label><button type="button" class="kt" data-kt="kLunas">Kosongkan tanggal</button></div>
 <label>Catatan <small>(boleh kosong)</small><input id="kCat" autocomplete="off"></label>
 <button type="button" id="kLagi" style="width:100%;margin-bottom:14px"></button>
 <div class="kaki"><p class="err" id="kErr" role="alert"></p><div class="foot"><button type="button" class="x" id="kHapus">Hapus</button><button type="button" data-tutup>Batal</button><button class="p">Simpan</button></div></div></form></dialog>
@@ -116,7 +118,7 @@ label.ck{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:
 <dialog id="dU"><div class="box"><h2>Ubah kiriman</h2><p class="hint" id="uKet"></p><div id="uPil"></div><button type="button" data-tutup>Batal</button></div></dialog>
 
 <dialog id="dG"><form id="fG" novalidate><h2>Ubah satu kiriman</h2><p class="hint" id="gKet"></p>
-<label>Tanggal dikirim<input type="date" id="gTgl"></label><label>Pemilik fuso<input id="gFuso" list="pemilik" autocomplete="off"></label><label>Pengirim<input id="gKirim" list="kirimdr" autocomplete="off"></label>
+<div class="tgw"><label>Tanggal dikirim<input type="date" id="gTgl"></label><button type="button" class="kt" data-kt="gTgl">Kosongkan tanggal</button></div><label>Pemilik fuso<input id="gFuso" list="pemilik" autocomplete="off"></label><label>Pengirim<input id="gKirim" list="kirimdr" autocomplete="off"></label>
 <div class="kaki"><p class="err" id="gErr" role="alert"></p><div class="foot"><button type="button" class="x" id="gHapus">Hapus kiriman</button><button type="button" data-tutup>Batal</button><button class="p">Simpan</button></div></div></form></dialog>
 
 <dialog id="dN"><form id="fN" novalidate><h2>Ganti nama</h2><p class="hint">Nama baru langsung dipakai di semua catatan.</p>
@@ -220,8 +222,11 @@ function oto(){const t=$('kNama').value,n=kunci(t),s=$('kSat').value,j=baca($('k
  const ada=kg&&j>0;$('kTon').value=ada?edit(Math.round(kg*j)/1000):'';$('kHint').hidden=!ada;$('kHint').textContent='Ton dihitung dari '+d+'. Boleh diubah.'}
 $('kNama').oninput=$('kJml').oninput=$('kSat').onchange=oto;$('kTon').oninput=()=>{tT=!!$('kTon').value;$('kHint').hidden=true};$('kKirimDr').oninput=()=>{tP=!!$('kKirimDr').value;daftarP()};
 function bukaK(id,v,awal){const l=D.masuk.find(x=>x.id===id),k=v||(l?{...l,jumlah:edit(l.jumlah),ton:edit(l.ton)}:{tglKirim:hari(),fuso:tab==='rumah'&&pem?D.masuk.find(x=>pk(x.fuso)===pem)?.fuso:akhir(()=>true)?.fuso,...awal});akt={f:'K',id};$('kJ').textContent=id?'Ubah catatan':'Tambah barang';
- for(const f in M){const e=$(M[f]);if(e.type==='checkbox')e.checked=!!k[f];else e.value=k[f]||(f==='satuan'?'zak':'')}$('kLunasW').hidden=!k.lunas;tT=!!v&&!!k.ton;tP=!!k.pengirim;yakin='';daftarP();$('kHint').hidden=true;$('kErr').textContent='';$('kHapus').hidden=!id;$('kLagi').textContent=id?'Simpan, lalu tambah barang ke kiriman ini':'Simpan, lalu tambah lagi';$('kHapus').textContent='Hapus';if(!$('dK').open)$('dK').showModal();if(!id&&!v)$('kJml').focus()}
-$('kLns').onchange=()=>{const c=$('kLns').checked;$('kLunasW').hidden=!c;$('kLunas').value=c?$('kLunas').value||hari():''};
+ for(const f in M){const e=$(M[f]);if(e.type==='checkbox')e.checked=!!k[f];else e.value=k[f]||(f==='satuan'?'zak':'')}$('kLunasW').hidden=!k.lunas;segarT();tT=!!v&&!!k.ton;tP=!!k.pengirim;yakin='';daftarP();$('kHint').hidden=true;$('kErr').textContent='';$('kHapus').hidden=!id;$('kLagi').textContent=id?'Simpan, lalu tambah barang ke kiriman ini':'Simpan, lalu tambah lagi';$('kHapus').textContent='Hapus';if(!$('dK').open)$('dK').showModal();if(!id&&!v)$('kJml').focus()}
+// tombol di bawah tanggal: mengosongkan, atau mengisi hari ini kalau sudah kosong
+const segarT=()=>{for(const b of document.querySelectorAll('[data-kt]'))b.textContent=$(b.dataset.kt).value?'Kosongkan tanggal':'Kosong. Isi hari ini'};
+for(const b of document.querySelectorAll('[data-kt]')){const i=$(b.dataset.kt);b.onclick=()=>{i.value=i.value?'':hari();segarT()};i.oninput=i.onchange=segarT}
+$('kLns').onchange=()=>{const c=$('kLns').checked;$('kLunasW').hidden=!c;$('kLunas').value=c?$('kLunas').value||hari():'';segarT()};
 async function simpanK(lagi){const v=isiK(),er=$('kErr'),id=akt.id,salah=(i,t)=>{er.textContent=t;$(i).focus()},baku=(f,t)=>id?t:D.masuk.find(k=>(f==='barang'?inti:kunci)(k[f])===(f==='barang'?inti:kunci)(t))?.[f]||t;er.textContent='';
  const jumlah=baca(v.jumlah),t=baca(v.ton,true),barang=baku('barang',rapi(v.barang)),pengirim=baku('pengirim',rapi(v.pengirim)),fuso=rapi(v.fuso)&&baku('fuso',rapi(v.fuso)),kg=t*1000/jumlah;
  if(!(jumlah>0))return salah('kJml','Jumlah barang belum benar.');if(!barang)return salah('kNama','Nama barang belum diisi.');if(!(t>0))return salah('kTon','Ton belum benar.');
@@ -246,7 +251,7 @@ function pilihU(id){const l=ambil(id);if(l.length<2)return l[0]&&bukaK(l[0].id);
  $('uPil').innerHTML=l.map(k=>b('satu',`${num(k.jumlah)} · ${esc(k.barang)}`,k.id)).join('')+b('grup','Ubah tanggal, fuso, atau pengirim')+b('tambah','Tambah barang ke kiriman ini')+(l.some(k=>k.masuk)?b('batalM','Batalkan tanda sudah masuk'):'')+(l.some(k=>k.lunas)?b('batalL','Batalkan tanda lunas'):'');
  $('uPil').onclick=e=>{const x=e.target.closest('[data-u]')?.dataset;if(!x)return;$('dU').close();const l=ambil(id),k=l[0];if(!k)return toast('Catatan ini sudah dihapus.');
   x.u==='satu'?bukaK(x.i):x.u==='grup'?bukaG(id):x.u==='tambah'?bukaK(undefined,null,{tglKirim:k.tglKirim,fuso:k.fuso,pengirim:k.pengirim,masuk:l.every(k=>k.masuk),lunas:l.every(k=>k.lunas),tglLunas:l.every(k=>k.lunas)?k.tglLunas:''}):x.u==='batalM'?semua(l.filter(k=>k.masuk),{masuk:false},'Tanda sudah masuk dibatalkan'):semua(l.filter(k=>k.lunas),{lunas:false,tglLunas:''},'Tanda lunas dibatalkan')};$('dU').showModal()}
-function bukaG(id,v){const l=ambil(id),k=l[0];if(!k)return;akt={f:'G',id};$('gKet').textContent='Berlaku untuk '+isiG(l);$('gTgl').value=v?.t??k.tglKirim;$('gFuso').value=v?.f??k.fuso;$('gKirim').value=v?.p??k.pengirim;$('gErr').textContent='';$('gHapus').textContent='Hapus kiriman';$('dG').showModal()}
+function bukaG(id,v){const l=ambil(id),k=l[0];if(!k)return;akt={f:'G',id};$('gKet').textContent='Berlaku untuk '+isiG(l);$('gTgl').value=v?.t??k.tglKirim;$('gFuso').value=v?.f??k.fuso;$('gKirim').value=v?.p??k.pengirim;segarT();$('gErr').textContent='';$('gHapus').textContent='Hapus kiriman';$('dG').showModal()}
 $('fG').onsubmit=async e=>{e.preventDefault();const l=ambil(akt.id),er=$('gErr'),p=rapi($('gKirim').value),f=rapi($('gFuso').value);er.textContent='';if(!l.length)return er.textContent='Kiriman ini sudah dihapus.';if(!p)return er.textContent='Pengirim belum diisi.';if(await semua(l,{tglKirim:$('gTgl').value,fuso:f,pengirim:p},'Kiriman diubah',er)){tutup($('dG'));if(pem){pem=pk(f);gambar()}}};
 $('gHapus').onclick=async()=>{const b=$('gHapus'),l=ambil(akt.id);if(b.textContent!=='Yakin hapus?')return b.textContent='Yakin hapus?';if(await jalan(async()=>{for(const k of l)await S.del('masuk',k.id)},$('gErr'))){tutup($('dG'));toast('Kiriman dihapus',async()=>{for(const k of l)await S.set('masuk',k.id,k)})}};
 
@@ -281,6 +286,13 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,pem,sisi,akt,v:akt?.f==='
 let pulih=null;const mulai=d=>{if(d?.tab&&T[d.tab])tab=d.tab;pem=d?.pem||'';sisi=d?.sisi||'belum';gambar();const a=d?.akt;if(a){pulih=()=>{a.f==='K'?bukaK(a.id,d.v):a.f==='F'?bukaF(a.id,d.v):a.f==='G'?bukaG(a.id,d.v):bukaT(a.id,d.v)};const i=setInterval(()=>{if(siap){clearInterval(i);if(!akt)pulih()}},200)}};
 hot?.ready?hot.ready(mulai):mulai(hot?.data);
 if(window.claude?.use)awan().catch(()=>info('Data tidak bisa dibuka. Tutup lalu buka lagi halaman ini.'));else S=lokal();
+
+/* pembaruan otomatis: saat dibuka lagi, bandingkan dengan versi di GitHub lalu muat ulang bila berbeda */
+const versiKini=document.querySelector('meta[name=versi]').content;let versiBaru='',cekTerakhir=0;
+const terapkan=()=>{if(!versiBaru||sibuk||document.querySelector('dialog[open]')||document.activeElement===$('cari'))return;try{if(sessionStorage.getItem('logfuso.versi')===versiBaru)return;sessionStorage.setItem('logfuso.versi',versiBaru)}catch{return}location.reload()};
+async function cekVersi(){if(document.hidden||Date.now()-cekTerakhir<15000)return;cekTerakhir=Date.now();try{const r=await fetch('index.html?cek='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).match(/<meta name="versi" content="([^"]+)"/)?.[1];if(v&&v!==versiKini){versiBaru=v;terapkan()}}catch{}}
+if(location.protocol.startsWith('http')){try{if(sessionStorage.getItem('logfuso.versi')===versiKini){sessionStorage.removeItem('logfuso.versi');toast('LogFuso sudah diperbarui')}}catch{}
+ document.addEventListener('visibilitychange',cekVersi);addEventListener('pageshow',cekVersi);addEventListener('online',cekVersi);setInterval(cekVersi,300000);setInterval(terapkan,3000);cekVersi()}
 }
 </script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
